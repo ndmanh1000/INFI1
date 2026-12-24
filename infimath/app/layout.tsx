@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     template: "%s | INFIMATH",
   },
   applicationName: SITE_NAME,
+  icons: { icon: { url: "/icon.svg", type: "image/svg+xml" } },
   formatDetection: { telephone: false },
 };
 export const viewport: Viewport = { themeColor: "#123D46" };

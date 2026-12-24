@@ -79,9 +79,13 @@ const config: NextConfig = {
           },
         ],
       }),
-  // Trang quản trị và các API của nó cần máy chủ Node, nên các tệp đó mang đuôi .srv.ts(x)
-  // và chỉ được nhận khi không phải bản xem thử tĩnh (STATIC_PREVIEW=1).
-  pageExtensions: preview ? ["tsx", "ts"] : ["srv.tsx", "srv.ts", "tsx", "ts"],
+  // Bản xem thử tĩnh (STATIC_PREVIEW=1) không có máy chủ nên phải bỏ các API và trang quản trị:
+  // - API là các tệp route.ts và pages/api/*.ts: bản tĩnh chỉ nhận đuôi .tsx nên tự bỏ qua chúng.
+  //   Vì vậy robots và sitemap (cần có ở cả hai bản) mang đuôi .tsx.
+  // - Trang quản trị là page.srv.tsx, chỉ được nhận ở bản đầy đủ.
+  // Tệp route phải giữ đúng tên route.ts: Vercel cần tệp manifest mà Next.js chỉ sinh cho tên chuẩn này.
+  // "js" giữ lại cho các trang lỗi có sẵn của Next.js.
+  pageExtensions: preview ? ["tsx", "js"] : ["srv.tsx", "tsx", "ts"],
   env: { NEXT_PUBLIC_STATIC_PREVIEW: preview ? "1" : "0" },
   images: { unoptimized: true },
   trailingSlash: true,
