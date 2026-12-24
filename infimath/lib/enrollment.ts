@@ -1,4 +1,4 @@
-import { schedules } from "./content";
+import { formats, type Schedule } from "./content";
 
 export type RequestData = {
   name: string;
@@ -7,9 +7,20 @@ export type RequestData = {
   mode: string;
   classCode: string;
   note: string;
+  // Đăng ký test năng lực gửi thêm ba trường dưới đây.
+  kind?: string;
+  student?: string;
+  slot?: string;
 };
 export const localDemo = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1";
-export function validate(form: RequestData) {
+// data: lịch học và các đợt test hiện có, để kiểm tra lựa chọn của người gửi.
+export function validate(
+  form: RequestData,
+  {
+    schedules,
+    testSessions,
+  }: { schedules: Schedule[]; testSessions: string[] },
+) {
   if (
     !form ||
     ![
@@ -26,7 +37,21 @@ export function validate(form: RequestData) {
     return "Vui lòng nhập họ tên từ 2 đến 90 ký tự.";
   if (!/^(?:0|\+84)[35789]\d{8}$/.test(form.phone.replace(/[ .-]/g, "")))
     return "Vui lòng nhập số di động Việt Nam hợp lệ.";
-  if (
+  if (form.kind === "test") {
+    if (
+      typeof form.student !== "string" ||
+      form.student.trim().length < 2 ||
+      form.student.length > 90
+    )
+      return "Vui lòng nhập họ tên học sinh từ 2 đến 90 ký tự.";
+    if (
+      !/^(?:[1-9]|1[0-2])$/.test(form.grade) ||
+      !(formats as readonly string[]).includes(form.mode)
+    )
+      return "Vui lòng chọn khối lớp và hình thức test.";
+    if (!testSessions.includes(form.slot || ""))
+      return "Vui lòng chọn đợt test.";
+  } else if (
     !schedules.some(
       (s) =>
         s.grade.toString() === form.grade &&

@@ -26,8 +26,14 @@ try {
       .run(status, ref.toUpperCase());
     if (!update.changes) throw new Error("Không tìm thấy mã đăng ký.");
   }
+  const has = db
+    .prepare("PRAGMA table_info(registrations)")
+    .all()
+    .some((c) => c.name === "kind");
   const fields =
-    "SELECT ref,created,name,phone,grade,mode,classCode,note,status FROM registrations";
+    "SELECT ref,created,name,phone,grade,mode,classCode,note," +
+    (has ? "kind,student,slot," : "") +
+    "status FROM registrations";
   const rows = ref
     ? db.prepare(fields + " WHERE ref=?").all(ref.toUpperCase())
     : db.prepare(fields + " ORDER BY rowid DESC").all();

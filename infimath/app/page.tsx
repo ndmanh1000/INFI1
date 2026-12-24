@@ -1,64 +1,91 @@
 import Link from "next/link";
-import Hero from "@/components/Hero";
-import {
-  About,
-  CourseGrid,
-  SectionHead,
-  Stories,
-  Teachers,
-  Banner,
-} from "@/components/Blocks";
-import { BookOpen } from "lucide-react";
+import Hero from "@/components/home/Hero";
+import { About } from "@/components/sections/About";
+import { AppBadges } from "@/components/sections/AppBadges";
+import { Banner } from "@/components/sections/Banner";
+import { Lessons, Stories } from "@/components/sections/ArticleCards";
+import { LevelGrid } from "@/components/sections/LevelGrid";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { Teachers } from "@/components/sections/Teachers";
+import { TestAside } from "@/components/sections/TestAside";
+import { ArrowRight, Smartphone } from "lucide-react";
+import { Shapes } from "@/components/decor/Shapes";
+import { pageMeta, DEFAULT_DESC } from "@/lib/seo";
 
+export const metadata = pageMeta({ description: DEFAULT_DESC, path: "/" });
 export default function Home() {
   return (
     <>
       <Hero />
-      <section className="wrap programs">
-        <SectionHead title="Chương trình học" />
-        <CourseGrid />
-      </section>
-      <section className="soft">
+      <section className="soft decor">
+        <Shapes v={0} />
         <div className="section wrap">
           <About />
         </div>
       </section>
-      <section>
-        <Teachers />
+      <section className="wrap section">
+        <SectionHead
+          title="Chương trình học"
+          sub="Chọn lớp của con để xem nội dung và lịch học trong năm."
+          link={["Tổng quan chương trình", "/chuong-trinh-hoc/"]}
+        />
+        <LevelGrid />
       </section>
-      <section className="honor-band">
-        <div className="wrap flex items-center gap-6 sm:gap-12">
-          <img
-            width={240}
-            height={240}
-            src="/images/object-5.webp"
-            alt=""
-            loading="lazy"
-          />
-          <div>
-            <h2>Bảng vàng INFIMATH</h2>
-            <p>
-              Gặp gỡ những gương mặt tiêu biểu trong các kỳ thi và hoạt động
-              Toán học.
+      <section className="soft decor">
+        <Shapes v={2} />
+        <div className="wrap section split">
+          <div className="split-text">
+            <p className="eyebrow">
+              <span className="kicker-line" />
+              Đội ngũ giáo viên
             </p>
-            <Link href="/bang-vang/" className="btn primary">
-              Xem bảng vàng
+            <h2>Thầy cô trực tiếp đứng lớp</h2>
+            <p>
+              Mỗi khối lớp có giáo viên phụ trách riêng, theo con suốt năm học
+              và trao đổi với phụ huynh sau từng tháng.
+            </p>
+            <Link className="more" href="/giao-vien/">
+              Xem tất cả thầy cô
+              <ArrowRight size={18} />
             </Link>
           </div>
+          <Teachers limit={4} />
         </div>
       </section>
       <section className="wrap section">
-        <SectionHead title="Tin tức và góc học tập" />
-        <Stories />
-        <div className="center">
-          <Link href="/tin-tuc/" className="btn outline-btn">
-            Tất cả tin tức
-          </Link>
-          <Link href="/thu-vien/" className="btn primary">
-            <BookOpen size={18} />
-            Thư viện tài liệu
-          </Link>
+        <SectionHead
+          title="Thư viện kiến thức"
+          sub="Bài viết theo từng cấp học, kèm tài liệu để tải về luyện tập."
+          link={["Vào thư viện", "/thu-vien/"]}
+        />
+        <Lessons limit={4} variant="feature" />
+      </section>
+      <section className="app-band">
+        <div className="wrap">
+          <div className="app-icon">
+            <Smartphone size={56} strokeWidth={1.6} />
+          </div>
+          <div>
+            <h2>App học tập Infimath</h2>
+            <p>
+              Làm bài sau mỗi buổi học, xem lời giải và theo dõi tiến bộ của con
+              ngay trên điện thoại.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/app-hoc-tap/" className="btn primary">
+                Tìm hiểu và tải App
+              </Link>
+              <AppBadges />
+            </div>
+          </div>
         </div>
+      </section>
+      <section className="wrap section news-split">
+        <div>
+          <SectionHead title="Tin tức" link={["Tất cả tin tức", "/tin-tuc/"]} />
+          <Stories limit={4} variant="list" />
+        </div>
+        <TestAside />
       </section>
       <Banner />
     </>
