@@ -55,7 +55,7 @@ Cách lưu trữ:
 - Tệp tải lên nằm trong `data/uploads/` và được phục vụ qua `/tep/<tên>`. Ảnh tự thu về tối đa 1920px và chuyển sang WebP. Mỗi ảnh có thêm bản 480px và 960px trong `data/uploads/nho/` (thêm `?w=480` hoặc `?w=960` vào đường dẫn), trang web tự chọn bản vừa với khung hiển thị qua `srcset` (xem `lib/images.ts`). Thư mục `nho/` xóa đi cũng không sao, bản nhỏ sẽ được tạo lại khi có người xem. Nhận ảnh JPG, PNG, WebP, tệp PDF và video MP4, WebM, tối đa 40 MB. Không nhận GIF. Ô ảnh chỉ lấy ảnh tải lên, không dán được link ảnh bên ngoài, nên mọi ảnh trên website đều là WebP đã nén.
 - Sao lưu website nghĩa là sao lưu thư mục `data/`.
 - Bấm **Lưu** là ghi thẳng xuống ổ đĩa, tải lại trang hay khởi động lại máy chủ dữ liệu vẫn còn. Chạy `npm run build` và `npm run start` với cùng một thư mục `data/` (cùng giá trị `INFIMATH_DATA_DIR`), vì các trang được dựng sẵn lúc build từ dữ liệu trong thư mục đó.
-- Trang quản trị cần máy chủ Node có ổ đĩa ghi được và giữ lại dữ liệu (VPS, máy chủ riêng). Trên nền tảng không có ổ đĩa lâu dài như Vercel, nội dung đã sửa, tệp tải lên và đăng ký sẽ không được giữ lại.
+- Trang quản trị cần máy chủ Node có ổ đĩa ghi được và giữ lại dữ liệu (VPS, máy chủ riêng). Trên Vercel website vẫn chạy để xem giao diện với nội dung mẫu, nhưng dữ liệu nằm trong thư mục tạm: nội dung đã sửa và tệp tải lên mất khi máy chủ khởi động lại, trang quản trị hiện cảnh báo, và phiếu đăng ký bị từ chối kèm lời nhắn gọi điện (xem `lib/data-dir.ts`).
 - Bản xem thử tĩnh (`STATIC_PREVIEW=1`) không có trang quản trị.
 
 Thêm một trường hoặc một mục mới: khai báo trong `lib/admin/schema.ts`, form và bước kiểm tra dữ liệu tự sinh theo đó.

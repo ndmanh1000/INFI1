@@ -2,11 +2,12 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { dataDir } from "./data-dir";
 
 export const statuses = ["Đã tiếp nhận", "Đã liên hệ", "Đã xếp lớp"];
 
 export function openDb() {
-  const dir = path.resolve(process.env.INFIMATH_DATA_DIR || "./data");
+  const dir = dataDir();
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(path.join(dir, "infimath.sqlite"));
   db.exec(`PRAGMA busy_timeout=4000;

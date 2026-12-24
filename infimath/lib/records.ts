@@ -14,6 +14,7 @@ import {
   type Teacher,
 } from "./content";
 import type { Doc } from "./documents";
+import { dataDir } from "./data-dir";
 
 export type Kinds = {
   posts: Post;
@@ -89,8 +90,6 @@ const shapes: { [K in Kind]: Shape<Kinds[K]> } = {
     order: "sort ASC, id ASC",
   },
 };
-
-const dataDir = () => path.resolve(process.env.INFIMATH_DATA_DIR || "./data");
 
 // Nạp dữ liệu lần đầu cho một loại: lấy từ data/content.json nếu trước đây đã sửa
 // trong trang quản trị bản cũ, không thì lấy nội dung mẫu trong lib/content.ts.

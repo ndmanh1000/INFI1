@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { randomBytes } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
+import { ephemeral } from "../../lib/data-dir";
 import { validate } from "../../lib/enrollment";
 import { clientIp, count, limited } from "../../lib/rate";
 import { openDb } from "../../lib/registrations";
@@ -18,6 +19,12 @@ export default async function handler(
   }
   if (!req.headers["content-type"]?.includes("application/json"))
     return res.status(415).end();
+  // Máy chủ không có ổ đĩa lưu bền: không nhận phiếu, vì phiếu sẽ mất mà người gửi không biết.
+  if (ephemeral())
+    return res.status(503).json({
+      error:
+        "Website chưa nhận đăng ký trực tuyến. Vui lòng gọi điện hoặc nhắn tin cho INFIMATH.",
+    });
   // Chỉ nhận phiếu gửi từ chính website này.
   const origin = req.headers.origin;
   const host = req.headers["x-forwarded-host"] || req.headers.host;

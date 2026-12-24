@@ -14,7 +14,7 @@ const same = (a: unknown, b: unknown) =>
   JSON.stringify(a) === JSON.stringify(b);
 
 // Trang quản trị: menu các mục bên trái, form sửa bên phải.
-export function AdminApp() {
+export function AdminApp({ ephemeral = false }: { ephemeral?: boolean }) {
   const [saved, setSaved] = useState<Content | null>(null);
   const [drafts, setDrafts] = useState<Drafts>({});
   const [tab, setTab] = useState<string>("site");
@@ -120,6 +120,14 @@ export function AdminApp() {
         </div>
       </aside>
       <main>
+        {ephemeral && (
+          <p className="adm-note bad" role="alert">
+            Máy chủ này không có ổ đĩa lưu bền (ví dụ Vercel). Nội dung sửa ở
+            đây và tệp tải lên sẽ mất khi máy chủ khởi động lại, và website
+            không nhận phiếu đăng ký. Hãy chạy website trên máy chủ có ổ đĩa
+            (VPS) để dữ liệu được giữ lại.
+          </p>
+        )}
         {error && <p className="adm-note bad">{error}</p>}
         {tab === "dang-ky" ? (
           <Registrations />

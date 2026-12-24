@@ -3,9 +3,9 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { defaults, type Content } from "./content";
+import { dataDir } from "./data-dir";
 
-export const dataDir = () =>
-  path.resolve(process.env.INFIMATH_DATA_DIR || "./data");
+export { dataDir };
 const file = () => path.join(dataDir(), "content.json");
 
 async function saved(): Promise<Partial<Content>> {
