@@ -18,6 +18,6 @@ export default async function Page() {
   return (await isAdmin()) ? (
     <AdminApp ephemeral={ephemeral()} />
   ) : (
-    <AdminLogin configured={configured()} />
+    <AdminLogin configured={configured()} hosted={ephemeral()} />
   );
 }

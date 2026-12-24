@@ -4,7 +4,13 @@ import { LockKeyhole } from "lucide-react";
 import { call, json } from "@/components/admin/api";
 
 // Màn hình đăng nhập trang quản trị.
-export function AdminLogin({ configured }: { configured: boolean }) {
+export function AdminLogin({
+  configured,
+  hosted = false,
+}: {
+  configured: boolean;
+  hosted?: boolean; // đang chạy trên Vercel: mật khẩu đặt trong phần cài đặt của Vercel
+}) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -42,6 +48,13 @@ export function AdminLogin({ configured }: { configured: boolean }) {
               Đăng nhập
             </button>
           </>
+        ) : hosted ? (
+          <p>
+            Chưa đặt mật khẩu quản trị. Trong Vercel, mở{" "}
+            <b>Settings → Environment Variables</b>, thêm biến{" "}
+            <code>ADMIN_PASSWORD</code> với giá trị là mật khẩu từ 8 ký tự, rồi
+            bấm <b>Redeploy</b>.
+          </p>
         ) : (
           <p>
             Chưa đặt mật khẩu quản trị. Thêm dòng{" "}
